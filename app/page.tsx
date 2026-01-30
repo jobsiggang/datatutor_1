@@ -1,65 +1,113 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { Database, TrendingUp, BarChart3, GitMerge, Ruler, Lightbulb, AlertCircle, AlertTriangle, Scale } from 'lucide-react';
 
 export default function Home() {
+  const activities = [
+    {
+      id: 'bias',
+      title: '데이터 편향',
+      description: '다양한 데이터셋에서 편향을 발견하고 이해하기',
+      icon: Database,
+      color: 'bg-blue-500',
+    },
+    {
+      id: 'types',
+      title: '데이터 종류와 유형',
+      description: '정형/비정형, 범주형/수치형 데이터 분류하기',
+      icon: BarChart3,
+      color: 'bg-green-500',
+    },
+    {
+      id: 'statistics',
+      title: '데이터 통계량',
+      description: '평균, 중앙값, 표준편차 등 통계량 이해하기',
+      icon: TrendingUp,
+      color: 'bg-purple-500',
+    },
+    {
+      id: 'missing-data',
+      title: '데이터 결측치',
+      description: '결측치를 탐지하고 다양한 방법으로 처리하기',
+      icon: AlertCircle,
+      color: 'bg-yellow-500',
+    },
+    {
+      id: 'outliers',
+      title: '데이터 이상치',
+      description: '이상치를 발견하고 처리 방법 학습하기',
+      icon: AlertTriangle,
+      color: 'bg-orange-500',
+    },
+    {
+      id: 'normalization',
+      title: '데이터 정규화',
+      description: 'Min-Max, Z-Score 정규화 방법 비교하기',
+      icon: Scale,
+      color: 'bg-pink-500',
+    },
+    {
+      id: 'integration',
+      title: '데이터 통합',
+      description: 'Inner, Left, Outer Join으로 데이터 병합하기',
+      icon: GitMerge,
+      color: 'bg-teal-500',
+    },
+    {
+      id: 'correlation',
+      title: '상관관계 분석',
+      description: '데이터 속성 간 관계 파악하기',
+      icon: TrendingUp,
+      color: 'bg-indigo-500',
+    },
+    {
+      id: 'feature-selection',
+      title: '머신러닝 속성 선택',
+      description: '문제 해결을 위한 중요 속성 찾기',
+      icon: Lightbulb,
+      color: 'bg-teal-500',
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="container mx-auto px-4 py-12">
+        <header className="text-center mb-12">
+          <h1 className="text-5xl font-bold text-gray-800 mb-4">
+            데이터 탐험가 🔍
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-xl text-gray-600">
+            인터랙티브 활동으로 데이터 과학의 기초를 배워보세요
           </p>
+        </header>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+          {activities.map((activity) => {
+            const Icon = activity.icon;
+            return (
+              <Link
+                key={activity.id}
+                href={`/activities/${activity.id}`}
+                className="group"
+              >
+                <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer">
+                  <div className={`${activity.color} w-16 h-16 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                    <Icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-800 mb-2">
+                    {activity.title}
+                  </h3>
+                  <p className="text-gray-600">
+                    {activity.description}
+                  </p>
+                  <div className="mt-4 text-blue-600 font-semibold group-hover:text-blue-700">
+                    시작하기 →
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
     </div>
   );
 }
